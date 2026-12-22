@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#142f46">
+  <meta name="description" content="Galeri pembagian rapor Kelas 7B yang dioptimalkan untuk layar sentuh dan Papan Interaktif Digital.">
+  <title>Galeri Rapor Kelas 7B | Layar Sentuh</title>
+  <style>
+    :root {
+      --navy: #142f46;
+      --navy-2: #1d4662;
+      --teal: #2b817d;
+      --teal-soft: #e9f4f2;
+      --paper: #f5f7f8;
+      --ink: #1e2d38;
+      --muted: #687985;
+      --line: #e1e8eb;
+      --white: #ffffff;
+      --shadow: 0 14px 40px rgba(20,47,70,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 15% 0%, #e8f2f3 0, transparent 32rem), var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button { font: inherit; }
+    .page { width: min(1120px, calc(100% - 36px)); margin: 0 auto; padding: 38px 0 50px; }
+    .hero {
+      display: flex; align-items: center; gap: 18px;
+      padding: 26px 28px; border: 1px solid rgba(255,255,255,.8);
+      border-radius: 24px; background: rgba(255,255,255,.86); box-shadow: var(--shadow);
+    }
+    .class-mark {
+      display: grid; place-items: center; flex: 0 0 70px; height: 70px;
+      border-radius: 20px; background: linear-gradient(145deg, var(--navy), var(--teal));
+      color: white; font-size: 21px; font-weight: 850; letter-spacing: .04em;
+      box-shadow: 0 9px 20px rgba(20,47,70,.18);
+    }
+    .eyebrow { margin: 0 0 7px; color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .18em; }
+    h1 { margin: 0; color: var(--navy); font-size: clamp(23px, 4vw, 34px); line-height: 1.1; letter-spacing: -.035em; }
+    .hero-copy { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 34px 2px 16px; }
+    .section-title { margin: 0; color: var(--navy); font-size: 17px; font-weight: 800; }
+    .section-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .count { padding: 8px 12px; border-radius: 999px; background: var(--teal-soft); color: #246b68; font-size: 11px; font-weight: 850; letter-spacing: .09em; white-space: nowrap; }
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .student-card {
+      position: relative; display: block; width: 100%; padding: 0; overflow: hidden;
+      border: 1px solid #e2e9ec; border-radius: 17px; background: white;
+      cursor: pointer; text-align: left; box-shadow: 0 5px 18px rgba(22,48,65,.045);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .student-card:hover { transform: translateY(-3px); border-color: #b7d7d5; box-shadow: 0 12px 25px rgba(22,48,65,.11); }
+    .student-card:focus-visible, .back-button:focus-visible { outline: 3px solid #62aaa5; outline-offset: 3px; }
+    .crop-frame { display: block; height: 118px; overflow: hidden; background: #f1f4f5; }
+    .crop-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 13px; }
+    .card-caption { color: #657783; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+    .number-chip { display: inline-grid; place-items: center; min-width: 34px; height: 30px; padding: 0 7px; border-radius: 10px; background: var(--navy); color: white; font-size: 12px; font-weight: 850; letter-spacing: .04em; }
+    .student-card .edge-number { position: absolute; top: 10px; right: 10px; z-index: 1; box-shadow: 0 3px 9px rgba(0,0,0,.12); }
+    .footer-note { margin: 26px 2px 0; padding: 13px 15px; border-left: 3px solid #9dc9c6; border-radius: 0 10px 10px 0; background: rgba(233,244,242,.72); color: #58706f; font-size: 12px; line-height: 1.5; }
+    [hidden] { display: none !important; }
+    .detail-shell { max-width: 940px; margin: 0 auto; }
+    .back-button {
+      display: inline-flex; align-items: center; gap: 9px; margin: 0 0 22px; padding: 11px 15px;
+      border: 1px solid #d9e4e8; border-radius: 12px; background: white; color: var(--navy);
+      cursor: pointer; font-size: 13px; font-weight: 800; box-shadow: 0 4px 12px rgba(20,47,70,.05);
+    }
+    .back-button:hover { background: #f2f7f8; }
+    .back-arrow { font-size: 18px; line-height: 1; }
+    .detail-heading { margin: 0 0 18px; color: var(--navy); font-size: 14px; font-weight: 850; letter-spacing: .12em; }
+    .detail-panel {
+      display: flex; align-items: center; justify-content: center; gap: 20px;
+      min-height: 420px; padding: 24px; border: 1px solid #e0e8eb; border-radius: 24px;
+      background: rgba(255,255,255,.9); box-shadow: var(--shadow);
+    }
+    .full-photo-wrap { display: flex; align-items: center; justify-content: center; min-width: 0; }
+    .full-photo { display: block; max-width: min(100%, 520px); max-height: 72vh; width: auto; height: auto; object-fit: contain; border-radius: 12px; background: #f2f2f2; box-shadow: 0 8px 25px rgba(17,35,50,.15); }
+    .side-number { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 78px; padding: 18px 12px; border-radius: 16px; background: linear-gradient(160deg, var(--navy), var(--teal)); color: white; box-shadow: 0 8px 20px rgba(20,47,70,.16); }
+    .side-number span { font-size: 9px; font-weight: 800; letter-spacing: .17em; opacity: .8; }
+    .side-number strong { font-size: 31px; line-height: 1; letter-spacing: -.04em; }
+    .detail-help { margin: 15px 0 0; color: var(--muted); text-align: center; font-size: 12px; }
+    .site-footer { margin-top: 35px; color: #84929a; text-align: center; font-size: 11px; }
+    @media (min-width: 900px) { .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; } .crop-frame { height: 126px; } }
+    @media (max-width: 650px) {
+      .page { width: min(100% - 24px, 520px); padding: 16px 0 30px; }
+      .hero { gap: 13px; padding: 19px 16px; border-radius: 19px; }
+      .class-mark { flex-basis: 56px; height: 56px; border-radius: 16px; font-size: 18px; }
+      .hero-copy { font-size: 12px; }
+      .section-head { margin-top: 25px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+      .crop-frame { height: 94px; }
+      .card-bottom { padding: 8px 9px; }
+      .student-card { border-radius: 14px; }
+      .student-card .edge-number { top: 7px; right: 7px; }
+      .number-chip { min-width: 31px; height: 27px; font-size: 11px; }
+      .detail-panel { min-height: 0; gap: 10px; padding: 12px; border-radius: 18px; }
+      .full-photo { max-height: 68vh; max-width: calc(100% - 2px); border-radius: 9px; }
+      .side-number { min-width: 57px; padding: 13px 7px; border-radius: 12px; }
+      .side-number strong { font-size: 25px; }
+      .side-number span { font-size: 8px; }
+      .back-button { margin-bottom: 17px; }
+    }
+    @media (max-width: 370px) { .crop-frame { height: 82px; } .card-caption { font-size: 10px; } }
+    /* Optimasi layar sentuh / Papan Interaktif Digital (PID) */
+    html, body { min-height: 100%; }
+    body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; }
+    button { touch-action: manipulation; }
+    .page { width: min(1760px, calc(100% - 40px)); padding-top: 22px; }
+    .hero { position: relative; padding: 20px 24px; }
+    .hero-copy { font-size: 15px; }
+    .hero-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+    .screen-button, .install-button {
+      display: inline-flex; min-height: 58px; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 20px; border: 2px solid #d5e3e7; border-radius: 15px; background: #fff;
+      color: var(--navy); font-size: 16px; font-weight: 850; cursor: pointer;
+      box-shadow: 0 4px 13px rgba(20,47,70,.06); white-space: nowrap;
+    }
+    .screen-button:active, .install-button:active, .back-button:active, .student-card:active { transform: scale(.975); }
+    .install-button { background: var(--navy); border-color: var(--navy); color: white; }
+    .section-head { margin-top: 24px; }
+    .section-title { font-size: 22px; }
+    .section-subtitle { font-size: 15px; }
+    .count { font-size: 14px; padding: 11px 16px; }
+    .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .student-card { border-width: 2px; border-radius: 20px; min-height: 0; }
+    .crop-frame { height: clamp(130px, 15vh, 190px); }
+    .card-bottom { min-height: 50px; padding: 12px 14px; }
+    .card-caption { font-size: 13px; }
+    .number-chip { min-width: 48px; height: 44px; padding: 0 10px; border-radius: 13px; font-size: 17px; }
+    .student-card .edge-number { top: 12px; right: 12px; }
+    .footer-note { font-size: 14px; padding: 16px 18px; }
+    .back-button { min-height: 66px; min-width: 190px; justify-content: center; gap: 12px; padding: 14px 22px; font-size: 19px; border-width: 2px; border-radius: 16px; }
+    .back-arrow { font-size: 25px; }
+    .detail-heading { font-size: 18px; }
+    .detail-panel { min-height: 0; min-height: 68vh; gap: 28px; padding: 24px; }
+    .full-photo { max-width: min(100%, 700px); max-height: 76vh; }
+    .side-number { min-width: 130px; min-height: 170px; gap: 14px; border-radius: 22px; }
+    .side-number span { font-size: 13px; }
+    .side-number strong { font-size: 52px; }
+    .detail-help { font-size: 15px; }
+    .site-footer { font-size: 13px; }
+    @media (min-width: 1400px) {
+      .gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+      .crop-frame { height: clamp(130px, 14vh, 165px); }
+    }
+    @media (max-width: 1000px) {
+      .page { width: min(100% - 28px, 900px); padding-top: 14px; }
+      .hero { flex-wrap: wrap; }
+      .hero-actions { width: 100%; margin: 4px 0 0; }
+      .hero-actions button { flex: 1; }
+      .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .crop-frame { height: clamp(112px, 17vw, 160px); }
+    }
+    @media (max-width: 650px) {
+      .page { width: calc(100% - 20px); padding: 10px 0 24px; }
+      .hero { padding: 15px; gap: 10px; }
+      .hero-actions { gap: 8px; }
+      .screen-button, .install-button { min-height: 54px; padding: 0 12px; font-size: 14px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+      .crop-frame { height: 108px; }
+      .card-caption { font-size: 10px; }
+      .number-chip { min-width: 39px; height: 37px; font-size: 14px; }
+      .student-card .edge-number { top: 7px; right: 7px; }
+      .detail-panel { min-height: 0; gap: 9px; padding: 10px; }
+      .side-number { min-width: 74px; min-height: 100px; }
+      .side-number strong { font-size: 30px; }
+      .side-number span { font-size: 9px; }
+      .back-button { min-height: 58px; min-width: 150px; font-size: 16px; }
+      .full-photo { max-height: 68vh; }
+    }
+    @media (orientation: landscape) and (max-height: 650px) {
+      .page { padding-top: 8px; }
+      .hero { padding: 10px 16px; }
+      .hero-copy { display: none; }
+      .section-head { margin: 12px 2px 8px; }
+      .crop-frame { height: 100px; }
+      .card-bottom { min-height: 38px; padding: 6px 9px; }
+      .detail-panel { min-height: 0; padding: 10px; }
+      .full-photo { max-height: 76vh; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="class-mark" aria-hidden="true">7B</div>
+      <div>
+        <p class="eyebrow">MOMEN PEMBAGIAN RAPOR</p>
+        <h1>Pembagian Rapor Kelas 7B</h1>
+        <p class="hero-copy">Sentuh potongan foto untuk membuka foto lengkap siswa.</p>
+      </div>
+      <div class="hero-actions" aria-label="Kontrol layar">
+        <button class="screen-button" type="button" id="fullscreen-button" aria-pressed="false">⛶ <span>Layar Penuh</span></button>
+        <button class="install-button" type="button" id="install-button" hidden>＋ <span>Pasang Aplikasi</span></button>
+      </div>
+    </header>
+
+    <section id="gallery-view" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="gallery-title">Sentuh Foto Siswa</h2>
+          <p class="section-subtitle">Sentuh salah satu foto untuk menampilkan potret lengkap.</p>
+        </div>
+        <span class="count" id="photo-count">25 FOTO</span>
+      </div>
+      <div class="gallery" id="gallery" aria-live="polite"></div>
+      <p class="footer-note">Tampilan dirancang untuk layar sentuh/PID. Foto di halaman utama hanya memperlihatkan area bibir hingga dagu; sentuh satu foto untuk membuka potret lengkap.</p>
+    </section>
+
+    <section id="detail-view" class="detail-shell" aria-labelledby="detail-title" hidden>
+      <button class="back-button" type="button" id="back-button"><span class="back-arrow" aria-hidden="true">←</span> Kembali ke Galeri</button>
+      <h2 class="detail-heading" id="detail-title">FOTO LENGKAP SISWA</h2>
+      <div class="detail-panel">
+        <div class="full-photo-wrap">
+          <img class="full-photo" id="full-photo" src="" alt="Foto lengkap siswa">
+        </div>
+        <div class="side-number" aria-label="Nomor siswa">
+          <span>NOMOR</span>
+          <strong id="detail-number">01</strong>
+        </div>
+      </div>
+      <p class="detail-help">Sentuh tombol Kembali ke Galeri untuk kembali ke halaman pilihan foto.</p>
+    </section>
+
+    <footer class="site-footer">Galeri foto pembagian rapor · Kelas 7B</footer>
+  </main>
+  <script>
+    const gallery = document.getElementById('gallery');
+    const galleryView = document.getElementById('gallery-view');
+    const detailView = document.getElementById('detail-view');
+    const fullPhoto = document.getElementById('full-photo');
+    const detailNumber = document.getElementById('detail-number');
+    const backButton = document.getElementById('back-button');
+    let students = [];
+    let savedScrollY = 0;
+
+    function showGallery(restoreScroll = true) {
+      detailView.hidden = true;
+      galleryView.hidden = false;
+      fullPhoto.removeAttribute('src');
+      if (restoreScroll) requestAnimationFrame(() => window.scrollTo(0, savedScrollY));
+    }
+
+    function showStudent(student, updateHistory = true) {
+      savedScrollY = window.scrollY;
+      fullPhoto.src = student.full;
+      fullPhoto.alt = `Foto lengkap siswa nomor ${student.number}`;
+      detailNumber.textContent = student.number;
+      galleryView.hidden = true;
+      detailView.hidden = false;
+      window.scrollTo(0, 0);
+      if (updateHistory) history.pushState({ photoNumber: student.number }, '', `#foto-${student.number}`);
+    }
+
+    function renderGallery() {
+      gallery.innerHTML = '';
+      students.forEach((student) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'student-card';
+        button.setAttribute('aria-label', `Buka foto lengkap nomor ${student.number}`);
+        button.innerHTML = `
+          <span class="number-chip edge-number">${student.number}</span>
+          <span class="crop-frame"><img src="${student.preview}" alt="Potongan wajah bagian bawah siswa nomor ${student.number}" loading="lazy"></span>
+          <span class="card-bottom"><span class="card-caption">KLIK UNTUK MEMBUKA FOTO LENGKAP</span></span>
+        `;
+        button.addEventListener('click', () => showStudent(student, true));
+        gallery.appendChild(button);
+      });
+      document.getElementById('photo-count').textContent = `${students.length} FOTO`;
+    }
+
+    backButton.addEventListener('click', () => {
+      if (history.state && history.state.photoNumber) {
+        history.back();
+      } else {
+        history.replaceState({}, '', location.pathname + location.search);
+        showGallery(true);
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      const match = location.hash.match(/^#foto-(\d{2})$/);
+      if (match) {
+        const student = students.find(item => item.number === match[1]);
+        if (student) showStudent(student, false);
+      } else {
+        showGallery(true);
+      }
+    });
+
+    const fullscreenButton = document.getElementById('fullscreen-button');
+    const installButton = document.getElementById('install-button');
+    let installPrompt = null;
+
+    fullscreenButton.addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+          fullscreenButton.setAttribute('aria-pressed', 'true');
+          fullscreenButton.querySelector('span').textContent = 'Keluar Layar Penuh';
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (error) {
+        console.warn('Mode layar penuh tidak tersedia pada browser ini.', error);
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      const active = Boolean(document.fullscreenElement);
+      fullscreenButton.setAttribute('aria-pressed', String(active));
+      fullscreenButton.querySelector('span').textContent = active ? 'Keluar Layar Penuh' : 'Layar Penuh';
+    });
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      installButton.hidden = false;
+    });
+    installButton.addEventListener('click', async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      installButton.hidden = true;
+    });
+    window.addEventListener('appinstalled', () => {
+      installButton.hidden = true;
+      installPrompt = null;
+    });
+
+    // Simpan aplikasi dan foto yang telah dibuka agar dapat dipakai saat koneksi terputus.
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').catch(error => {
+          console.warn('Service worker tidak dapat diaktifkan:', error);
+        });
+      });
+    }
+
+    fetch('students.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Daftar foto tidak dapat dibaca.');
+        return response.json();
+      })
+      .then(data => {
+        students = data;
+        renderGallery();
+        const match = location.hash.match(/^#foto-(\d{2})$/);
+        if (match) {
+          const student = students.find(item => item.number === match[1]);
+          if (student) showStudent(student, false);
+        }
+      })
+      .catch(error => {
+        gallery.innerHTML = `<p role="alert">${error.message} Pastikan file students.json berada satu folder dengan index.html.</p>`;
+      });
+  </script>
+</body>
+</html>
